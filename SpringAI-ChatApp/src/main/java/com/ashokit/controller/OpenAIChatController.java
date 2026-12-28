@@ -13,8 +13,18 @@ public class OpenAIChatController {
     @Autowired
     public ChatServiceRepo chatServiceRepo;
 
-    @PostMapping("/chat")
-    public String chat(@RequestBody ChatRequest request){
+    @PostMapping("/user/chat")
+    public String userPromptChat(@RequestBody ChatRequest request){
+        return chatServiceRepo.userPromptAnswer(request.question());
+    }
+
+    @PostMapping("/system/chat")
+    public String systemPromptChat(@RequestBody ChatRequest request){
+        return chatServiceRepo.systemPromptAnswer(request.question());
+    }
+
+    @PostMapping("/chatresponse/chat")
+    public String chatResponse(@RequestBody ChatRequest request){
         return chatServiceRepo.answer(request.question());
     }
 }
